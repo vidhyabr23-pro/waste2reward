@@ -1,10 +1,9 @@
-
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { QrCode, TrendingUp, History, MapPin, LogOut } from 'lucide-react';
+import { QrCode, TrendingUp, History, MapPin, LogOut, Sparkles, Camera } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -50,6 +49,27 @@ export default function CitizenDashboard() {
       </header>
 
       <main className="p-6 space-y-6 -mt-4">
+        {/* AI Quick Action */}
+        <Card className="bg-accent text-white border-none shadow-lg overflow-hidden relative">
+          <CardContent className="p-5 flex items-center justify-between z-10 relative">
+            <div className="space-y-1">
+              <h4 className="font-black text-lg leading-tight">Smart Sort AI</h4>
+              <p className="text-[10px] opacity-90 max-w-[180px]">Scan waste with camera to see category & rewards</p>
+              <Button size="sm" variant="secondary" asChild className="mt-2 h-8 text-xs font-bold bg-white text-accent">
+                <Link href="/citizen/smart-sort">
+                  <Camera className="mr-1 h-3 w-3" /> Start Scanning
+                </Link>
+              </Button>
+            </div>
+            <div className="opacity-20">
+               <Sparkles className="h-16 w-16" />
+            </div>
+          </CardContent>
+          <div className="absolute top-0 right-0 p-4 opacity-10">
+             <Sparkles className="h-24 w-24" />
+          </div>
+        </Card>
+
         <section className="space-y-3">
           <h3 className="font-bold text-lg flex items-center gap-2">
             <QrCode className="h-5 w-5 text-primary" /> Your QR Identity
@@ -58,7 +78,6 @@ export default function CitizenDashboard() {
             <CardContent className="p-8 flex flex-col items-center gap-4">
               <div className="bg-secondary p-4 rounded-3xl border-4 border-primary/10">
                 <div className="w-48 h-48 bg-white flex items-center justify-center relative">
-                   {/* In a real app, generate a dynamic QR code component */}
                    <Image 
                      src="https://placehold.co/200x200/png?text=ECO-7762-QR" 
                      alt="User QR Code" 
@@ -94,10 +113,10 @@ export default function CitizenDashboard() {
           </Card>
         </section>
 
-        <section className="space-y-3">
+        <section className="space-y-3 pb-4">
           <div className="flex justify-between items-center">
             <h3 className="font-bold text-lg">Recent Transactions</h3>
-            <Link href="#" className="text-primary text-sm font-medium">See all</Link>
+            <Link href="/citizen/history" className="text-primary text-sm font-medium">See all</Link>
           </div>
           <div className="space-y-2">
             <TransactionItem type="Plastic Waste" date="Today, 09:30 AM" points={+50} />
@@ -109,9 +128,9 @@ export default function CitizenDashboard() {
 
       {/* Mobile Nav */}
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-4 shadow-2xl z-50">
-        <NavItem icon={<TrendingUp />} label="Stats" active />
-        <NavItem icon={<History />} label="History" />
-        <NavItem icon={<MapPin />} label="Maps" />
+        <Link href="/citizen/dashboard"><NavItem icon={<TrendingUp />} label="Stats" active /></Link>
+        <Link href="/citizen/history"><NavItem icon={<History />} label="History" /></Link>
+        <Link href="/citizen/dashboard"><NavItem icon={<MapPin />} label="Maps" /></Link>
       </nav>
     </div>
   );
