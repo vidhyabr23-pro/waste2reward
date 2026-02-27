@@ -1,12 +1,30 @@
+
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { QrCode, TrendingUp, History, MapPin, LogOut, Sparkles, Camera } from 'lucide-react';
+import { QrCode, TrendingUp, History, MapPin, LogOut, Sparkles, Camera, Gift, Leaf, Recycle, Wine, FileText, Cpu } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { Pie, PieChart, Cell, ResponsiveContainer } from 'recharts';
+
+const CHART_DATA = [
+  { name: 'Organic', value: 45, color: 'hsl(var(--primary))' },
+  { name: 'Plastic', value: 25, color: 'hsl(var(--accent))' },
+  { name: 'Paper', value: 15, color: 'hsl(var(--chart-3))' },
+  { name: 'Others', value: 15, color: 'hsl(var(--chart-4))' },
+];
+
+const CHART_CONFIG = {
+  value: { label: 'Percentage' },
+  Organic: { label: 'Organic', color: 'hsl(var(--primary))' },
+  Plastic: { label: 'Plastic', color: 'hsl(var(--accent))' },
+  Paper: { label: 'Paper', color: 'hsl(var(--chart-3))' },
+  Others: { label: 'Others', color: 'hsl(var(--chart-4))' },
+};
 
 export default function CitizenDashboard() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'avatar-user');
@@ -39,11 +57,16 @@ export default function CitizenDashboard() {
           <CardContent className="p-4 flex justify-between items-center">
             <div>
               <p className="text-xs uppercase tracking-wider opacity-70">Total Reward Points</p>
-              <h3 className="text-4xl font-black">1,250</h3>
+              <div className="flex items-baseline gap-2">
+                <h3 className="text-4xl font-black">1,250</h3>
+                <span className="text-xs opacity-80">Available</span>
+              </div>
             </div>
-            <div className="bg-white text-primary p-3 rounded-2xl shadow-xl">
-              <TrendingUp className="h-6 w-6" />
-            </div>
+            <Button size="sm" variant="secondary" asChild className="rounded-full h-10 px-6 font-bold bg-white text-primary hover:bg-white/90">
+              <Link href="/citizen/rewards">
+                <Gift className="mr-2 h-4 w-4" /> Redeem
+              </Link>
+            </Button>
           </CardContent>
         </Card>
       </header>
@@ -70,6 +93,46 @@ export default function CitizenDashboard() {
           </div>
         </Card>
 
+        {/* Environmental Impact Chart */}
+        <section className="space-y-3">
+          <h3 className="font-bold text-lg flex items-center gap-2">
+            <TrendingUp className="h-5 w-5 text-primary" /> Your Green Impact
+          </h3>
+          <Card className="border-none shadow-md overflow-hidden bg-white">
+            <CardContent className="p-4">
+              <div className="flex gap-4">
+                <div className="w-1/2 aspect-square">
+                  <ChartContainer config={CHART_CONFIG} className="h-full w-full">
+                    <PieChart>
+                      <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+                      <Pie
+                        data={CHART_DATA}
+                        dataKey="value"
+                        nameKey="name"
+                        innerRadius={40}
+                        outerRadius={60}
+                        paddingAngle={5}
+                      >
+                        {CHART_DATA.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Pie>
+                    </PieChart>
+                  </ChartContainer>
+                </div>
+                <div className="w-1/2 flex flex-col justify-center gap-2">
+                  <ImpactStat label="Plastic Diverted" value="12.5kg" icon={<Recycle className="h-3 w-3 text-accent" />} />
+                  <ImpactStat label="Organic Composted" value="48.0kg" icon={<Leaf className="h-3 w-3 text-primary" />} />
+                  <ImpactStat label="Paper Recycled" value="8.2kg" icon={<FileText className="h-3 w-3 text-orange-500" />} />
+                </div>
+              </div>
+              <p className="text-[10px] text-center text-muted-foreground mt-4 italic">
+                You've prevented approximately 42kg of CO2 emissions this month!
+              </p>
+            </CardContent>
+          </Card>
+        </section>
+
         <section className="space-y-3">
           <h3 className="font-bold text-lg flex items-center gap-2">
             <QrCode className="h-5 w-5 text-primary" /> Your QR Identity
@@ -95,24 +158,6 @@ export default function CitizenDashboard() {
           </Card>
         </section>
 
-        <section className="space-y-3">
-          <div className="flex justify-between items-center">
-            <h3 className="font-bold text-lg">Your Area Status</h3>
-            <Badge className="bg-green-500 hover:bg-green-600">Green City</Badge>
-          </div>
-          <Card className="border-none shadow-md">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
-                <MapPin className="text-green-600 h-5 w-5" />
-              </div>
-              <div>
-                <p className="font-bold">Anna Nagar, Madurai</p>
-                <p className="text-xs text-muted-foreground">Maintained Cleanliness Score: 94/100</p>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-
         <section className="space-y-3 pb-4">
           <div className="flex justify-between items-center">
             <h3 className="font-bold text-lg">Recent Transactions</h3>
@@ -130,8 +175,20 @@ export default function CitizenDashboard() {
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-4 shadow-2xl z-50">
         <Link href="/citizen/dashboard"><NavItem icon={<TrendingUp />} label="Stats" active /></Link>
         <Link href="/citizen/history"><NavItem icon={<History />} label="History" /></Link>
-        <Link href="/citizen/dashboard"><NavItem icon={<MapPin />} label="Maps" /></Link>
+        <Link href="/citizen/rewards"><NavItem icon={<Gift />} label="Redeem" /></Link>
       </nav>
+    </div>
+  );
+}
+
+function ImpactStat({ label, value, icon }: { label: string, value: string, icon: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2">
+      <div className="p-1 rounded-md bg-secondary/30">{icon}</div>
+      <div>
+        <p className="text-[10px] text-muted-foreground leading-none">{label}</p>
+        <p className="text-xs font-bold">{value}</p>
+      </div>
     </div>
   );
 }
