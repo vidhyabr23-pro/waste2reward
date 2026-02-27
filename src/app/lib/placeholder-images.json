@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-waste",
+      "description": "Clean urban city with modern waste management",
+      "imageUrl": "https://picsum.photos/seed/eco1/800/400",
+      "imageHint": "clean city"
+    },
+    {
+      "id": "avatar-user",
+      "description": "User profile avatar",
+      "imageUrl": "https://picsum.photos/seed/user123/150/150",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "madurai-map",
+      "description": "Map representation of Madurai city areas",
+      "imageUrl": "https://picsum.photos/seed/madurai/600/600",
+      "imageHint": "city map"
+    }
+  ]
+}
